@@ -13,6 +13,8 @@ const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(75, w / h, 0.1, 1000);
 camera.position.z = 4;
+// camera.position.y = -1.5;
+
 // make canvas transparent
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -35,7 +37,7 @@ const gltfLoader = new GLTFLoader();
 // import ChinatownUrl from './assets/chinatown.glb?url';
 // const chinatownGlb = await gltfLoader.loadAsync(ChinatownUrl);
 const purpleSlideGlb = await gltfLoader.loadAsync(
-  `${import.meta.env.BASE_URL}Day 14 - purple slide.glb`
+  `${import.meta.env.BASE_URL}Day 14 -purple slide.glb`
 );
 const purpleSlide = purpleSlideGlb.scene;
 
@@ -72,7 +74,7 @@ pivot.add(purpleSlide);
 
 // start rotated ~270 degrees around Y and a slight X tilt
 pivot.rotation.y = 4 * Math.PI / 2; // ~270deg
-pivot.rotation.x = -0.1;
+pivot.rotation.x = 0.5;
 
 // continuous spin setup
 const clock = new THREE.Clock();
@@ -101,29 +103,13 @@ canvas.addEventListener('pointercancel', () => { isRotating = true; }, { passive
 canvas.addEventListener('pointerout', () => { isRotating = true; }, { passive: true });
 canvas.addEventListener('pointerleave', () => { isRotating = true; }, { passive: true });
 
-const geometry = new THREE.BoxGeometry();
-const material = new THREE.MeshStandardMaterial({
-  color: 0xffff00,
-});
-const cube = new THREE.Mesh(geometry, material);
-// scene.add(cube);
+
 
 const hemiLight = new THREE.HemisphereLight(0xffffff, 0x666666, 2.5); // slightly stronger
 scene.add(hemiLight);
 // add ambient fill light (no directional light)
 const ambient = new THREE.AmbientLight(0xffffff, 0.7); // slightly stronger
 scene.add(ambient);
-
-// Sprites BG
-// const gradientBackground = getLayer({
-//   hue: 0.5,
-//   numSprites: 8,
-//   opacity: 0.2,
-//   radius: 10,
-//   size: 24,
-//   z: -15.5,
-// });
-// scene.add(gradientBackground);
 
 // Saturation post-process shader + composer (increase scene saturation)
 const SaturationShader = {
@@ -154,7 +140,7 @@ const SaturationShader = {
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const saturationPass = new ShaderPass(SaturationShader);
-saturationPass.uniforms['saturation'].value = 1.3; // tweak here
+saturationPass.uniforms['saturation'].value = 1.1; // tweak here
 composer.addPass(saturationPass);
 
 function animate() {
